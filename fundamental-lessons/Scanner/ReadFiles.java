@@ -96,7 +96,7 @@ public class ReadFiles {
         return count;
     }
 
-      /* ===== CHECKPOINT 3: Max Tracking =====
+      /* ===== CHECKPOINT 2: Max Tracking =====
      * CHALLENGE:
      * Write topStudent(String filename) that returns the NAME of the highest score.
      * Example: [Ada 92, Grace 88, Alan 75, Katherine 97]  ->  "Katherine"
@@ -161,6 +161,19 @@ public class ReadFiles {
 
         return (double) sum / scores.size();
     }
+
+      /* ===== CHECKPOINT 3: File to Filtered List =====
+     * CHALLENGE:
+     * Write passing(String filename, int cutoff) that RETURNS A NEW ArrayList containing every
+     * name with a score >= cutoff.
+     * Example: grades.txt, 90  ->  [Ada, Katherine]
+     * Tools:   hasNext(), next(), nextInt(), building a new list with add(obj)
+     */
+
+    // public static ArrayList<String> passing(String filename, int cutoff) throws IOException {
+    //     Scanner s = new Scanner(new File(filename));
+
+    // }
 
 
 
