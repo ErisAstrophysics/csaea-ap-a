@@ -108,15 +108,59 @@ public class ReadFiles {
      * after the while loop, return only the name
      * 
     */
-    // public static String topStudent(String filename) throws IOException {
-    //     Scanner s = new Scanner(new File(filename));
-    //     int count = 0;
+    public static String topStudent(String filename) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        String best = "";
+        int max = Integer.MIN_VALUE;
 
-    //     while (s.hasNext()){
-    //         String token = s.next();
-    //         if ()
-    //     }
-    // }
+        while (s.hasNext()){
+            String name = s.next();
+            int score = s.nextInt();
+            if (score > max) {
+                max = score;
+                best = name;
+            }
+        }
+        s.close();
+        return best;
+    }
+
+    public static void printRecords(String filename) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+
+        while (s.hasNext()){
+            String line = s.nextLine(); //store the whole line as one string
+            String[] parts = line.split(" "); //splits the line at every space, makes it an array
+            
+            String name = parts[0]; //grabs the first thing in the array, the name
+            int score = Integer.parseInt(parts[1]); //grabs the second thing in the array, the score
+            System.out.println(name + " - " + (score + 3) + " with curve.");
+        }
+        s.close();
+    }
+
+    public static ArrayList<Integer> readScores(String filename) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        ArrayList<Integer> scores = new ArrayList<Integer>();
+
+        while (s.hasNext()){
+            s.next(); //moves the scanner pointer without saving the name
+            scores.add(s.nextInt()); //adds the score to the arraylist
+        }
+        s.close();
+        System.out.println(scores);
+        return scores;
+    }
+
+    public static double averageScore(ArrayList<Integer> scores) {
+        int sum = 0;
+
+        for (int score : scores){
+            sum += score;
+        }
+
+        return (double) sum / scores.size();
+    }
 
 
 

@@ -10,6 +10,12 @@ public class ReadFilesTester{
         ReadFiles.countTokens("grades.txt");
         ReadFiles.countTokens("lorem.txt");
         ReadFiles.countTokensLongerThan("lorem.txt", 5);
+        ReadFiles.printRecords("grades.txt");
+
+        ArrayList<Integer> scores = ReadFiles.printRecords("grades.txt");
+        ReadFiles.readScores("grades.txt");
+
+        ReadFiles.averageScore(scores);
 
     }
 }
