@@ -187,6 +187,17 @@ public class ReadFiles {
         return names;
     }
 
+    public static double receiptTotal(String filename) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        double total = 0.0;
+
+        while (s.hasNext()) {
+            String item = s.next();
+            double price = s.nextDouble();
+            int amount = s.nextInt();
+        }
+    }
+
 
 
 
