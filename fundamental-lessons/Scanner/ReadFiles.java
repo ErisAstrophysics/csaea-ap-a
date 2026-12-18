@@ -170,10 +170,22 @@ public class ReadFiles {
      * Tools:   hasNext(), next(), nextInt(), building a new list with add(obj)
      */
 
-    // public static ArrayList<String> passing(String filename, int cutoff) throws IOException {
-    //     Scanner s = new Scanner(new File(filename));
+    public static ArrayList<String> passing(String filename, int cutoff) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+        ArrayList<String> names = new ArrayList<String>();
 
-    // }
+        while (s.hasNext()) {
+            String name = s.next();
+            int grade = s.nextInt();
+
+            if (grade >= cutoff) {
+                names.add(name);
+            }
+        }
+        s.close();
+        System.out.println(names);
+        return names;
+    }
 
 
 

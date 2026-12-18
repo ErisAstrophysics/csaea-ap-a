@@ -17,6 +17,7 @@ public class ReadFilesTester{
         ReadFiles.readScores("grades.txt");
 
         ReadFiles.averageScore(scores);
+        ReadFiles.passing("grades.txt", 85);
 
     }
 }
